@@ -32,32 +32,61 @@ const SlideForm = ({ onSave, slide, onClose }) => {
   const handleImageChange = async (e) => {
     const file = e.target.files?.[0];
     if (file) {
-      setImagePreview(URL.createObjectURL(file));
-      setIsUploadingImage(true);
-
-      const formData = new FormData();
-      formData.append('file', file);
-      formData.append('upload_preset', 'slides'); // Use a different preset for slides
-
-      try {
-        const response = await fetch(
-          `https://api.cloudinary.com/v1_1/${import.meta.env.VITE_CLOUDINARY_CLOUD_NAME}/image/upload`,
-          {
-            method: 'POST',
-            body: formData,
-          }
-        );
-        const data = await response.json();
-        if (data.secure_url) {
-          setFormData((prev) => ({ ...prev, imageUrl: data.secure_url }));
-        } else {
-          showToast('Error al subir la imagen a Cloudinary.', "error");
+      // Validate image dimensions
+      const img = new Image();
+      img.onload = async () => {
+        const { width, height } = img;
+        
+        // Check if image is square (400x400) or close to it
+        const aspectRatio = width / height;
+        const isSquare = aspectRatio >= 0.9 && aspectRatio <= 1.1;
+        const isMinimumSize = width >= 400 && height >= 400;
+        
+        if (!isSquare) {
+          showToast('Para mejor experiencia responsive, se recomienda usar imágenes cuadradas (400x400px o similar). La imagen actual será recortada automáticamente.', "warn");
+        } else if (!isMinimumSize) {
+          showToast('Se recomienda usar imágenes de al menos 400x400px para mejor calidad.', "warn");
         }
-      } catch (error) {
-        showToast('Error al subir la imagen.', "error");
-      } finally {
-        setIsUploadingImage(false);
-      }
+
+        setImagePreview(URL.createObjectURL(file));
+        setIsUploadingImage(true);
+
+        const formData = new FormData();
+        formData.append('file', file);
+        formData.append('upload_preset', 'slides');
+        
+        // Add transformation parameters for 400x400 square crop
+        formData.append('transformation', JSON.stringify([
+          { width: 400, height: 400, crop: 'fill', gravity: 'center' }
+        ]));
+
+        try {
+          const response = await fetch(
+            `https://api.cloudinary.com/v1_1/${import.meta.env.VITE_CLOUDINARY_CLOUD_NAME}/image/upload`,
+            {
+              method: 'POST',
+              body: formData,
+            }
+          );
+          const data = await response.json();
+
+          if (data.secure_url) {
+            setFormData((prev) => ({ ...prev, imageUrl: data.secure_url }));
+          } else {
+            showToast('Error al subir la imagen a Cloudinary.', "error");
+          }
+        } catch (error) {
+          showToast('Error al subir la imagen.', "error");
+        } finally {
+          setIsUploadingImage(false);
+        }
+      };
+      
+      img.onerror = () => {
+        showToast('Error al cargar la imagen. Verifica que sea un archivo de imagen válido.', "error");
+      };
+      
+      img.src = URL.createObjectURL(file);
     }
   };
 
@@ -88,8 +117,11 @@ const SlideForm = ({ onSave, slide, onClose }) => {
           <div className={styles.formGrid}>
             <div className={`${styles.formField} ${styles.fullWidth}`}>
               <label className={styles.label}>Imagen</label>
+              <p style={{ fontSize: '0.875rem', color: '#64748b', marginBottom: '0.5rem' }}>
+                Recomendado: 400x400px (cuadradas) para mejor experiencia responsive. Las imágenes serán recortadas automáticamente al centro.
+              </p>
               {imagePreview && (
-                <img src={imagePreview} alt="Preview" className={styles.imagePreview} />
+                <img src={imagePreview} alt="Preview" className={styles.imagePreview} style={{ width: '200px', height: '200px', objectFit: 'cover', borderRadius: '8px', marginBottom: '1rem' }} />
               )}
               <input 
                 type="file" 

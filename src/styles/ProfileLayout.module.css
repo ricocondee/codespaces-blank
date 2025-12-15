@@ -1,6 +1,8 @@
 .profileLayoutContainer {
   display: flex;
   background-color: #F8F8F8;
+  min-height: 100vh;
+  position: relative;
 }
 
 .profileContent {
@@ -10,4 +12,25 @@
   border-radius: 8px;
   margin: 1rem;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Tablet responsive */
+@media (max-width: 1024px) {
+  .profileLayoutContainer {
+    flex-direction: column;
+  }
+
+  .profileContent {
+    margin: 0.5rem;
+    padding: 1.5rem;
+  }
+}
+
+/* Mobile responsive */
+@media (max-width: 768px) {
+  .profileContent {
+    margin: 0.25rem;
+    padding: 1rem;
+    border-radius: 4px;
+  }
 }

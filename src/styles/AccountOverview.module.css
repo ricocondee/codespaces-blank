@@ -44,3 +44,34 @@
   background-color: var(--medium-blue);
   transform: scale(1.05);
 }
+
+/* Mobile responsive */
+@media (max-width: 768px) {
+  .container {
+    margin: 1rem;
+    padding: 1.5rem;
+    border-radius: 4px;
+  }
+
+  .formGroup input {
+    padding: 0.625rem;
+    font-size: 16px; /* Prevent zoom on iOS */
+  }
+
+  .submitButton {
+    padding: 0.875rem 1.25rem;
+    font-size: 1rem;
+  }
+}
+
+/* Small mobile responsive */
+@media (max-width: 480px) {
+  .container {
+    margin: 0.5rem;
+    padding: 1rem;
+  }
+
+  .form {
+    gap: 1.25rem;
+  }
+}

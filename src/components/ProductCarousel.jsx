@@ -47,6 +47,8 @@ const ProductCarousel = () => {
     slidesToShow: 4, // Default to 4 for desktop
     slidesToScroll: 1,
     arrows: false, // We are using custom arrows
+    swipeToSlide: true,
+    touchThreshold: 10,
     responsive: [
       {
         breakpoint: 1200,
@@ -63,7 +65,17 @@ const ProductCarousel = () => {
       {
         breakpoint: 768,
         settings: {
+          slidesToShow: 2,
+          dots: false, // Hide dots on tablet for cleaner look
+        }
+      },
+      {
+        breakpoint: 480,
+        settings: {
           slidesToShow: 1,
+          dots: false,
+          centerMode: true,
+          centerPadding: '20px',
         }
       }
     ]

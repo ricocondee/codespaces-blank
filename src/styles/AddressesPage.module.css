@@ -30,3 +30,43 @@
   grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
   gap: 1.5rem;
 }
+
+/* Mobile responsive */
+@media (max-width: 768px) {
+  .addressesPage {
+    padding: 0.5rem;
+  }
+
+  .addressesPage h2 {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .addAddressButton {
+    width: 100%;
+    padding: 0.875rem 1.25rem;
+    font-size: 1rem;
+    margin-bottom: 1rem;
+  }
+
+  .addressList {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+}
+
+/* Small mobile responsive */
+@media (max-width: 480px) {
+  .addressesPage {
+    padding: 0.25rem;
+  }
+
+  .addressesPage h2 {
+    font-size: 1.4rem;
+  }
+
+  .addAddressButton {
+    padding: 1rem;
+    font-size: 1.1rem;
+  }
+}

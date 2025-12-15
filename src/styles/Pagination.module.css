@@ -34,3 +34,52 @@
     border-color: #007bff;
   }
   
+  .ellipsis {
+    padding: 0.5rem 0.5rem;
+    color: #666;
+    user-select: none;
+  }
+
+@media (max-width: 768px) {
+  .pagination {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1.5rem;
+  }
+  
+  .navButton {
+    padding: 0.5rem 0.75rem;
+    margin: 0 0.25rem;
+    font-size: 0.9rem;
+  }
+  
+  .pageNumber {
+    padding: 0.5rem 0.75rem;
+    margin: 0 0.125rem;
+    font-size: 0.9rem;
+  }
+  
+  .ellipsis {
+    padding: 0.5rem 0.25rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .pagination {
+    justify-content: center;
+    gap: 0.25rem;
+  }
+  
+  .navButton {
+    padding: 0.4rem 0.6rem;
+    margin: 0 0.125rem;
+    font-size: 0.8rem;
+  }
+  
+  .pageNumber {
+    padding: 0.4rem 0.6rem;
+    margin: 0 0.0625rem;
+    font-size: 0.8rem;
+  }
+}
+  
